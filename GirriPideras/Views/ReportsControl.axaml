@@ -1,0 +1,230 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GirriPideras.ViewModels"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="GirriPideras.Views.ReportsControl">
+  <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
+    <Grid RowDefinitions="Auto,*,Auto">
+      
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+        <TextBlock Text="📊 Аналитика и отчеты" FontSize="18" FontWeight="Bold" Foreground="#FFD700" VerticalAlignment="Center" Classes="harry-potter"/>
+        <Button Name="GenerateReportButton" Content="📄 Сгенерировать отчет" Margin="20,0,10,0" Background="#2196F3" Foreground="White" 
+                Click="OnGenerateReportClick" FontSize="14" Padding="10,5"/>
+        <Button Name="ExportDataButton" Content="💾 Экспорт данных" Margin="10,0" Background="#4CAF50" Foreground="White" 
+                Click="OnExportDataClick" FontSize="14" Padding="10,5"/>
+      </StackPanel>
+
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Border Grid.Column="0" Background="#2A2626" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+          <StackPanel>
+            <TextBlock Text="📈 Статистика системы" FontSize="16" FontWeight="Bold" 
+                       Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15" Classes="harry-potter"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="400">
+              <StackPanel Spacing="10">
+                
+                <Border Background="#332F2F" CornerRadius="5" Padding="15">
+                  <StackPanel>
+                    <TextBlock Text="🏰 Общая статистика" FontWeight="Bold" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                      </Grid.RowDefinitions>
+                      
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="Всего волшебников:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding TotalWizards}" FontWeight="Bold" Foreground="#44FF44" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="Всего факультетов:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TotalFaculties}" FontWeight="Bold" Foreground="#44FF44" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="2" Grid.Column="0" Text="Всего миссий:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding TotalMissions}" FontWeight="Bold" Foreground="#44FF44" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                
+                <Border Background="#4A1A1A" CornerRadius="5" Padding="15">
+                  <StackPanel>
+                    <TextBlock Text="😈 Статистика по Воландеморту" FontWeight="Bold" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                      </Grid.RowDefinitions>
+                      
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="Союзники:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding VoldemortAllies}" FontWeight="Bold" Foreground="#F44336" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="Противники:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding VoldemortEnemies}" FontWeight="Bold" Foreground="#4CAF50" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="2" Grid.Column="0" Text="Тёмные метки:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding DarkMarkWizards}" FontWeight="Bold" Foreground="#FF9800" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                
+                <Border Background="#2A1A4A"  CornerRadius="5" Padding="15">
+                  <StackPanel>
+                    <TextBlock Text="🏛️ Статистика по факультетам" FontWeight="Bold" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                      </Grid.RowDefinitions>
+                      
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="Гриффиндор:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding GryffindorCount}" FontWeight="Bold" Foreground="Crimson" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="Слизерин:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SlytherinCount}" FontWeight="Bold" Foreground="DarkGreen" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="2" Grid.Column="0" Text="Когтевран:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RavenclawCount}" FontWeight="Bold" Foreground="DarkBlue" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="3" Grid.Column="0" Text="Пуффендуй:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding HufflepuffCount}" FontWeight="Bold" Foreground="Gold" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                
+                <Border Background="#1A2A4A" CornerRadius="5" Padding="15">
+                  <StackPanel>
+                    <TextBlock Text="🚗 Статистика Ржавья" FontWeight="Bold" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                      </Grid.RowDefinitions>
+                      
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="Доступ к Ржавью:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding RustyAccessWizards}" FontWeight="Bold" Foreground="#2196F3" HorizontalAlignment="Right"/>
+                      
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="Успешных миссий:" FontSize="12" Foreground="#C0C0C0"/>
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuccessfulMissions}" FontWeight="Bold" Foreground="#4CAF50" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                
+              </StackPanel>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+        
+        <Border Grid.Column="1" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+          <Border.Background>
+            <ImageBrush Source="avares://GirriPideras/Assets/Images/Background.jpg" Stretch="UniformToFill" Opacity="0.3"/>
+          </Border.Background>
+          <StackPanel>
+            <TextBlock Text="📊 Графики и диаграммы" FontSize="16" FontWeight="Bold" 
+                       Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15" Classes="harry-potter"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="400">
+              <StackPanel Spacing="15">
+                
+                <Border Background="#332F2F" CornerRadius="5" Padding="15">
+                  <StackPanel>
+                    <TextBlock Text="🏛️ Распределение по факультетам" FontWeight="Bold" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+                    
+                    <Grid Margin="0,0,0,10">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                      </Grid.RowDefinitions>
+                      
+                      <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,5">
+                        <Border Width="12" Height="12" Background="Crimson" CornerRadius="2" Margin="0,0,5,0"/>
+                        <TextBlock Text="Гриффиндор" FontSize="10" Foreground="#F5F5DC"/>
+                      </StackPanel>
+                      
+                      <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,5">
+                        <Border Width="12" Height="12" Background="DarkGreen" CornerRadius="2" Margin="0,0,5,0"/>
+                        <TextBlock Text="Слизерин" FontSize="10" Foreground="#F5F5DC"/>
+                      </StackPanel>
+                      
+                      <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,5">
+                        <Border Width="12" Height="12" Background="DarkBlue" CornerRadius="2" Margin="0,0,5,0"/>
+                        <TextBlock Text="Когтевран" FontSize="10" Foreground="#F5F5DC"/>
+                      </StackPanel>
+                      
+                      <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,5">
+                        <Border Width="12" Height="12" Background="Gold" CornerRadius="2" Margin="0,0,5,0"/>
+                        <TextBlock Text="Пуффендуй" FontSize="10" Foreground="#F5F5DC"/>
+                      </StackPanel>
+                    </Grid>
+                    
+                    <Border Background="#2A2626" CornerRadius="3" MinHeight="250" MaxHeight="400">
+                      <lvc:PieChart x:Name="FacultyChart" 
+                                   Series="{Binding FacultySeries}"
+                                   InitialRotation="-90"
+                                   MinHeight="250" MaxHeight="400"/>
+                    </Border>
+                  </StackPanel>
+                </Border>
+                
+                <Border Background="#332F2F" CornerRadius="5" Padding="15">
+                  <StackPanel>
+                    <TextBlock Text="📈 Динамика рейтингов" FontWeight="Bold" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+                    <Border Background="#2A2626" CornerRadius="3" Height="400">
+                      <lvc:CartesianChart x:Name="RatingChart" 
+                                        Series="{Binding RatingSeries}"
+                                        XAxes="{Binding RatingXAxes}"
+                                        YAxes="{Binding RatingYAxes}"
+                                        MinHeight="250" MaxHeight="400"/>
+                    </Border>
+                  </StackPanel>
+                </Border>
+                
+                <Border Background="#332F2F" CornerRadius="5" Padding="15">
+                  <StackPanel>
+                    <TextBlock Text="🎯 Успешность миссий" FontWeight="Bold" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+                    <Border Background="#2A2626" CornerRadius="3" MinHeight="250" MaxHeight="400">
+                      <lvc:CartesianChart x:Name="MissionChart" 
+                                        Series="{Binding MissionSeries}"
+                                        XAxes="{Binding MissionXAxes}"
+                                        YAxes="{Binding MissionYAxes}"
+                                        MinHeight="250" MaxHeight="400"/>
+                    </Border>
+                  </StackPanel>
+                </Border>
+                
+              </StackPanel>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+      </Grid>
+      
+    </Grid>
+  </ScrollViewer>
+</UserControl>

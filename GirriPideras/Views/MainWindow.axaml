@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GirriPideras.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="GirriPideras.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+		WindowState="FullScreen"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="GirriPideras">
+	<Window.Background>
+		<ImageBrush Source="avares://GirriPideras/Assets/Images/Background.jpg" Stretch="UniformToFill"/>
+	</Window.Background>
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#2D0F4A" Offset="0"/>
+            <GradientStop Color="#140A1E" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid ColumnDefinitions="250,*" RowDefinitions="Auto,*">
+        <Border Grid.RowSpan="2" />
+
+        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Height="48" VerticalAlignment="Center" Margin="12,0">
+            <TextBlock Text="⚡dom.mck-Хогвартс" Foreground="#FFD700" FontSize="26" Classes="h1"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="0" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Margin="8" MaxHeight="600">
+            <StackPanel Spacing="6" Background="">
+                <TextBlock Text="Навигация" Foreground="#F5F5DC" Margin="8,8,8,8" Classes="harry-potter" FontSize="20"/>
+                <Button Content="Главная" Foreground="#F5F5DC" Margin="6" Click="OnHomeClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Волшебники" Foreground="#F5F5DC" Margin="6" Click="OnWizardsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Достижения" Foreground="#F5F5DC" Margin="6" Click="OnAchievementsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Заклинания" Foreground="#F5F5DC" Margin="6" Click="OnSpellsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Рейтинги" Foreground="#F5F5DC" Margin="6" Click="OnRatingsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Миссии (карта)" Margin="6" Foreground="#F5F5DC" Click="OnMissionsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Дуэли и Турниры" Foreground="#F5F5DC" Margin="6" Click="OnMissionsOperationsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Участники миссий" Foreground="#F5F5DC" Margin="6" Click="OnMissionParticipantsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Лояльность к Воландеморту" Foreground="#F5F5DC" Margin="6" Click="OnLoyaltiesClick" FontSize="16" Padding="10,8" IsVisible="{Binding IsAdmin}"/>
+                <Separator Margin="8" Background="White"/>
+                <Button Content="Личный кабинет" Foreground="#F5F5DC" Margin="6" Click="OnPersonalProfileClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Специализированные рейтинги" Foreground="#F5F5DC" Margin="6" Click="OnSpecializedRatingsClick" FontSize="16" Padding="10,8" IsVisible="{Binding IsAdmin}"/>
+                <Button Content="Аналитика и отчеты" Foreground="#F5F5DC" Margin="6" Click="OnAnalyticsClick" FontSize="16" Padding="10,8" IsVisible="{Binding IsAdmin}"/>
+                <Button Content="Отчеты" Foreground="#F5F5DC" Margin="6" Click="OnReportsClick" FontSize="16" Padding="10,8" IsVisible="{Binding IsAdmin}"/>
+                <Button Content="Администрирование" Foreground="#F5F5DC" Margin="6" Click="OnAdminClick" FontSize="16" Padding="10,8" IsVisible="{Binding IsAdmin}"/>
+                <Separator Margin="8" Background="White"/>
+                <Button Content="Настройки" Foreground="#F5F5DC" Margin="6" Click="OnSettingsClick" FontSize="16" Padding="10,8"/>
+                <Button Content="Выход" Foreground="#F5F5DC" Margin="6" Click="OnExitClick" FontSize="16" Padding="10,8"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.RowSpan="2" Grid.Column="1" Background="#992A2626"/>
+        <Grid Grid.Column="1" Grid.Row="0" Height="48" Background="#AA2F2B2B">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Добро пожаловать" VerticalAlignment="Center" Margin="12,0" Foreground="#F5F5DC"/>
+        </Grid>
+
+        <Grid Grid.Column="1" Grid.Row="1" Margin="6">
+            <Border CornerRadius="8" Background="#B3332F2F" Padding="6">
+				<ContentControl Name="MainContentControl" />
+            </Border>
+        </Grid>
+    </Grid>
+
+</Window>

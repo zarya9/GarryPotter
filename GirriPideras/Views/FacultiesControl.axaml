@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GirriPideras.ViewModels"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="GirriPideras.Views.FacultiesControl">
+  <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*">
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+      <TextBlock Text="🏛️ Факультеты Хогвартса" FontSize="18" FontWeight="Bold" Foreground="#FFD700" VerticalAlignment="Center"/>
+      <Button Name="AddButton" Content="➕ Добавить" Margin="20,0,10,0" Background="#4CAF50" Foreground="White" 
+              Click="OnAddClick" IsVisible="{Binding IsAdmin}"/>
+      <Button Name="EditButton" Content="✏️ Редактировать" Margin="10,0" Background="#2196F3" Foreground="White" 
+              Click="OnEditClick" IsVisible="{Binding IsAdmin}"/>
+      <Button Name="DeleteButton" Content="🗑️ Удалить" Margin="10,0" Background="#F44336" Foreground="White" 
+              Click="OnDeleteClick" IsVisible="{Binding IsAdmin}"/>
+    </StackPanel>
+
+    <DataGrid Grid.Row="1" Name="FacultiesGrid" 
+              ItemsSource="{Binding Faculties}" 
+              AutoGenerateColumns="False" 
+              GridLinesVisibility="Horizontal"
+              HeadersVisibility="Column"
+              Background="#2A2626"
+              Foreground="#F5F5DC"
+              RowBackground="#332F2F"
+              SelectionChanged="OnFacultySelectionChanged"
+              MinHeight="400">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding IdFaculty}" Width="50" IsReadOnly="True"/>
+        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+        <DataGridTextColumn Header="Цветовой код" Binding="{Binding ColorCode}" Width="120"/>
+        <DataGridTextColumn Header="URL эмблемы" Binding="{Binding EmblemUrl}" Width="250"/>
+        <DataGridTextColumn Header="Количество волшебников" Binding="{Binding Wizards.Count}" Width="150" IsReadOnly="True"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Foreground="#C0C0C0" Margin="0,10,0,0"/>
+  </Grid>
+</UserControl>
+

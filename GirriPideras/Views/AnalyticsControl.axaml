@@ -1,0 +1,186 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GirriPideras.ViewModels"
+             xmlns:local="using:GirriPideras.Views"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="GirriPideras.Views.AnalyticsControl">
+  <ScrollViewer>
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <TextBlock Grid.Row="0" Text="📊 Аналитика и отчеты" 
+                 FontSize="24" FontWeight="Bold" 
+                 Foreground="#FFD700" 
+                 HorizontalAlignment="Center" 
+                 Margin="0,20,0,30"/>
+      
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Border Grid.Column="0" Background="#2A2626" CornerRadius="10" Margin="10" Padding="20">
+          <StackPanel>
+            <TextBlock Text="🏆 ТОП-10 Волшебников" 
+                       FontSize="18" FontWeight="Bold" 
+                       Foreground="#FFD700" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,20"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="400">
+              <ListBox ItemsSource="{Binding TopWizardsWithNumbers}" 
+                       Background="Transparent"
+                       BorderThickness="0">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="#332F2F" CornerRadius="5" Margin="0,2" Padding="10">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                      </Grid.ColumnDefinitions>
+                      
+                      <TextBlock Grid.Column="0" Text="{Binding Number}" 
+                                 FontWeight="Bold" Foreground="#FFD700" 
+                                 VerticalAlignment="Center" Margin="0,0,10,0" FontSize="18"/>
+                      
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding Fname}" FontWeight="Bold" Foreground="#F5F5DC"/>
+                        <TextBlock Text="{Binding Name}" Foreground="#C0C0C0" FontSize="12"/>
+                        <TextBlock Text="{Binding Faculty.Name}" Foreground="#FFD700" FontSize="11"/>
+                      </StackPanel>
+                      
+                      <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                        <TextBlock Text="⚡" FontSize="16" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Ratings.Count}" 
+                                   FontWeight="Bold" Foreground="#44FF44" 
+                                   HorizontalAlignment="Center"/>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+              </ListBox>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+        
+        <Border Grid.Column="1" Background="#2A2626" CornerRadius="10" Margin="10" Padding="20">
+          <StackPanel>
+            <TextBlock Text="🏛️ Статистика по факультетам" 
+                       FontSize="18" FontWeight="Bold" 
+                       Foreground="#FFD700" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,20"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="400">
+              <ListBox ItemsSource="{Binding Faculties}" 
+                       Background="Transparent"
+                       BorderThickness="0">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="#332F2F" CornerRadius="5" Margin="0,2" Padding="10">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                      </Grid.ColumnDefinitions>
+                      
+                      <Image Grid.Column="0" Width="30" Height="30" Margin="0,0,10,0">
+                        <Image.Source>
+                          <MultiBinding Converter="{x:Static local:WizardsControl.FacultyEmblemConverter}">
+                            <Binding Path="EmblemUrl"/>
+                          </MultiBinding>
+                        </Image.Source>
+                      </Image>
+                      
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="#F5F5DC"/>
+                        <TextBlock Text="{Binding ColorCode}" Foreground="#C0C0C0" FontSize="12"/>
+                      </StackPanel>
+                      
+                      <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                        <TextBlock Text="🧙‍♂️" FontSize="16" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Wizards.Count}" 
+                                   FontWeight="Bold" Foreground="#44FF44" 
+                                   HorizontalAlignment="Center"/>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+              </ListBox>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+      </Grid>
+      
+      <Grid Grid.Row="2" Margin="0,20,0,0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Text="🕵️‍♂️ Анализ безопасности" 
+                   FontSize="20" FontWeight="Bold" 
+                   Foreground="#FFD700" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,0,0,20"/>
+        
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          
+          <Border Grid.Column="0" Background="#4A1A1A" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="⚫" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding DarkMarkWizards}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FF4444" HorizontalAlignment="Center"/>
+              <TextBlock Text="Тёмные метки" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+              <TextBlock Text="Требуют особого внимания" FontSize="10" 
+                         Foreground="#FF6666" HorizontalAlignment="Center" 
+                         TextWrapping="Wrap" TextAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="1" Background="#4A1A1A" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="😈" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding VoldemortAllies}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FF4444" HorizontalAlignment="Center"/>
+              <TextBlock Text="Союзники Воландеморта" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+              <TextBlock Text="Критическая угроза" FontSize="10" 
+                         Foreground="#FF6666" HorizontalAlignment="Center" 
+                         TextWrapping="Wrap" TextAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="2" Background="#1A2A4A" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="🚗" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding RustyAccessWizards}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#4444FF" HorizontalAlignment="Center"/>
+              <TextBlock Text="Доступ к Ржавью" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+              <TextBlock Text="Элитные агенты" FontSize="10" 
+                         Foreground="#6666FF" HorizontalAlignment="Center" 
+                         TextWrapping="Wrap" TextAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>
+

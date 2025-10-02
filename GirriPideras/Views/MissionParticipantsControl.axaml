@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GirriPideras.ViewModels"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="GirriPideras.Views.MissionParticipantsControl">
+  <Grid>
+    <TextBlock Text="Контрол: Участники миссий" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+  </Grid>
+</UserControl>
+

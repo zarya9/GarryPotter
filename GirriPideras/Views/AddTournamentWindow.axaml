@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GirriPideras.ViewModels"
+        x:Class="GirriPideras.Views.AddTournamentWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Добавить турнир" Width="500" Height="400"
+        Background="#2C1810"
+        WindowStartupLocation="CenterScreen">
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    
+    <TextBlock Grid.Row="0" Text="🏆 Добавить турнир" FontSize="28" FontWeight="Bold" 
+               Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,20" Classes="h1"/>
+    
+    <TextBlock Grid.Row="1" Text="Название турнира:" FontSize="16" Foreground="#F5F5DC" Margin="0,0,0,10" FontWeight="Bold"/>
+    <TextBox Grid.Row="2" Name="TournamentNameTextBox" FontSize="14" Padding="8" Margin="0,0,0,20"/>
+    
+    <TextBlock Grid.Row="3" Text="Участники (выберите минимум 2):" FontSize="16" Foreground="#F5F5DC" Margin="0,0,0,10" FontWeight="Bold"/>
+    <ListBox Grid.Row="4" Name="ParticipantsListBox" ItemsSource="{Binding Wizards}" 
+             SelectionMode="Multiple" Margin="0,0,0,20" Background="#2A2626" Foreground="#F5F5DC"
+             MaxHeight="200" ScrollViewer.VerticalScrollBarVisibility="Auto">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Orientation="Horizontal" Margin="5">
+            <CheckBox Content="{Binding Fname}" IsChecked="False" Foreground="#F5F5DC"/>
+            <TextBlock Text="{Binding Name}" FontStyle="Italic" Foreground="#C0C0C0" Margin="10,0,0,0"/>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    
+    <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="❌ Отмена" Click="OnCancelClick" Background="#6B6B6B" Foreground="White" 
+              Padding="20,10" BorderThickness="1" BorderBrush="#C0C0C0"/>
+      <Button Content="💾 Сохранить" Click="OnSaveClick" Background="#4CAF50" Foreground="White" 
+              Padding="20,10" BorderThickness="1" BorderBrush="#C0C0C0"/>
+    </StackPanel>
+  </Grid>
+</Window>

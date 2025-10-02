@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GirriPideras.ViewModels"
+             xmlns:local="using:GirriPideras.Views"
+             xmlns:data="using:GirriPideras.Data"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="GirriPideras.Views.LoyaltiesControl">
+  <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
+    <Grid RowDefinitions="Auto,*,Auto">
+      
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+        <TextBlock Text="⚫ Лояльность к Воландеморту" FontSize="18" FontWeight="Bold" Foreground="#FFD700" VerticalAlignment="Center"/>
+        <Button Name="AddLoyaltyButton" Content="➕ Добавить лояльность" Margin="20,0,10,0" Background="#4CAF50" Foreground="White" 
+                Click="OnAddLoyaltyClick" IsVisible="{Binding IsAdmin}" FontSize="14" Padding="10,5"/>
+        <Button Name="EditLoyaltyButton" Content="✏️ Редактировать" Margin="10,0" Background="#2196F3" Foreground="White" 
+                Click="OnEditLoyaltyClick" IsVisible="False" FontSize="14" Padding="10,5"/>
+        <Button Name="DeleteLoyaltyButton" Content="🗑️ Удалить" Margin="10,0" Background="#F44336" Foreground="White" 
+                Click="OnDeleteLoyaltyClick" IsVisible="False" FontSize="14" Padding="10,5"/>
+      </StackPanel>
+
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Border Grid.Column="0" Background="#4A1A1A" CornerRadius="10" Padding="25" Margin="0,0,10,0" MinWidth="450">
+          <StackPanel>
+            <TextBlock Text="😈 Союзники Воландеморта" FontSize="18" FontWeight="Bold" 
+                       Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15" Classes="harry-potter"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="500">
+              <ListBox Name="VoldemortAlliesList" Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="data:Wizard">
+                    <Border Background="#332F2F" CornerRadius="8" Margin="0,3" Padding="15">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto"/>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0" Text="💀" FontSize="24" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Fname}" FontWeight="Bold" Foreground="#F5F5DC" FontSize="16"/>
+                          <TextBlock Text="{Binding Name}" Foreground="#C0C0C0" FontSize="14" Margin="0,2,0,0"/>
+                          <TextBlock Text="{Binding Faculty.Name}" FontSize="12" Foreground="#FF6B6B" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                          <TextBlock Text="⚫" FontSize="20" HorizontalAlignment="Center"/>
+                          <TextBlock Text="Тёмная метка" FontSize="11" Foreground="#FF6B6B" 
+                                     HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+        
+        <Border Grid.Column="1" Background="#1A4A1A" CornerRadius="10" Padding="25" Margin="10,0,0,0" MinWidth="450">
+          <StackPanel>
+            <TextBlock Text="⚔️ Противники Воландеморта" FontSize="18" FontWeight="Bold" 
+                       Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15" Classes="harry-potter"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="500">
+              <ListBox Name="VoldemortEnemiesList" Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="data:Wizard">
+                    <Border Background="#332F2F" CornerRadius="8" Margin="0,3" Padding="15">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto"/>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0" Text="⚔️" FontSize="24" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Fname}" FontWeight="Bold" Foreground="#F5F5DC" FontSize="16"/>
+                          <TextBlock Text="{Binding Name}" Foreground="#C0C0C0" FontSize="14" Margin="0,2,0,0"/>
+                          <TextBlock Text="{Binding Faculty.Name}" FontSize="12" Foreground="#4CAF50" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                          <TextBlock Text="✨" FontSize="20" HorizontalAlignment="Center"/>
+                          <TextBlock Text="Светлая сила" FontSize="11" Foreground="#4CAF50" 
+                                     HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+      </Grid>
+      
+      <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Foreground="#C0C0C0" Margin="0,20,0,0"/>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

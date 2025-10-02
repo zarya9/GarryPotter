@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:GirriPideras.ViewModels"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d"
+		x:DataType="vm:LoginViewModel"
+		x:Class="GirriPideras.Views.LoginWindow"
+		x:Name="LoginWnd"
+		WindowState="FullScreen"
+		Title="Авторизация">
+	<Window.Background>
+		<ImageBrush Source="avares://GirriPideras/Assets/Images/MainBack.jpg" Stretch="UniformToFill"/>
+	</Window.Background>
+	<Grid>
+		<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+			<TextBlock Grid.Row="0" Grid.ColumnSpan="2"  Text="Добро пожаловать, волшебник" FontSize="50" FontWeight="Bold" Foreground="White" Margin="0,0,0,20" Classes="h1"/>
+			<TextBlock Grid.Row="1" Grid.Column="0" FontSize="26" VerticalAlignment="Center" Text="Логин:" Foreground="White"/>
+			<TextBox Name="LoginTxt" CornerRadius="8" Grid.Row="1" FontSize="24" Grid.Column="1" Margin="8,0,0,12" Text="{Binding Username, Mode=TwoWay}" Padding="12,8"/>
+			<TextBlock Grid.Row="2" Grid.Column="0" FontSize="26" VerticalAlignment="Center" Text="Пароль:" Foreground="White"/>
+			<TextBox Name="PasswordTxt" Grid.Row="2" FontSize="24" Grid.Column="1" Margin="8,0,0,12" CornerRadius="8" Padding="12,8"/>
+			<TextBlock Grid.Row="3" Grid.ColumnSpan="2" Foreground="Red" Text="{Binding ErrorMessage}" FontSize="18" Margin="0,0,0,20"/>
+			<StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+				<Button Content="Вступить" Background="Black" Click="OnLoginClick" FontSize="20" Padding="20,12" CornerRadius="8" MinWidth="120"/>
+				<Button Content="Отринуться" Background="Black" Click="OnCloseClick" FontSize="20" Padding="20,12" CornerRadius="8" MinWidth="120"/>
+			</StackPanel>
+		</StackPanel>
+		
+	</Grid>
+</Window>
+

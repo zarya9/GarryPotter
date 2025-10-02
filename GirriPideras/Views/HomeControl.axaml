@@ -1,0 +1,178 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GirriPideras.ViewModels"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="GirriPideras.Views.HomeControl">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    
+    <TextBlock Grid.Row="0" Text="🏰 Добро пожаловать в Хогвартс!" 
+               FontSize="28" FontWeight="Bold" Foreground="#FFD700" 
+               HorizontalAlignment="Center" Margin="0,20,0,30"/>
+    
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <Grid Margin="20,0,20,20">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          
+          <Border Grid.Column="0" Background="#2A2626" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="🧙‍♂️" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding TotalWizards}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FFD700" HorizontalAlignment="Center"/>
+              <TextBlock Text="Волшебников" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="1" Background="#2A2626" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="🏰" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding TotalFaculties}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FFD700" HorizontalAlignment="Center"/>
+              <TextBlock Text="Факультетов" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="2" Background="#2A2626" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="✨" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding TotalSpells}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FFD700" HorizontalAlignment="Center"/>
+              <TextBlock Text="Заклинаний" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="3" Background="#2A2626" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="🚗" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding TotalMissions}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FFD700" HorizontalAlignment="Center"/>
+              <TextBlock Text="Миссий Ржавья" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        
+        <Grid Margin="20,0,20,20">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          
+          <Border Grid.Column="0" Background="#4A1A1A" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="⚫" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding DarkMarkWizards}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FF4444" HorizontalAlignment="Center"/>
+              <TextBlock Text="Тёмные метки" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="1" Background="#1A2A4A" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="🔑" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding RustyAccessWizards}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#4444FF" HorizontalAlignment="Center"/>
+              <TextBlock Text="Доступ к Ржавью" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="2" Background="#4A1A1A" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="😈" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding VoldemortAllies}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#FF4444" HorizontalAlignment="Center"/>
+              <TextBlock Text="Союзники Воландеморта" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          
+          <Border Grid.Column="3" Background="#1A4A1A" CornerRadius="10" Margin="5" Padding="15">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="⚔️" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding VoldemortEnemies}" FontSize="24" FontWeight="Bold" 
+                         Foreground="#44FF44" HorizontalAlignment="Center"/>
+              <TextBlock Text="Противники Воландеморта" FontSize="12" 
+                         Foreground="#C0C0C0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        
+        <TextBlock Text="🏛️ Факультеты Хогвартса" 
+                   FontSize="20" FontWeight="Bold" 
+                   Foreground="#FFD700" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,0,0,20"/>
+        
+        <Grid HorizontalAlignment="Center">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          
+          <StackPanel Grid.Column="0" Margin="20" HorizontalAlignment="Center">
+            <Image Source="/Assets/Emblems/Gryffindor.png" 
+                   Width="120" Height="120" Margin="0,0,0,10"/>
+            <TextBlock Text="🦁 Гриффиндор" FontSize="16" FontWeight="Bold" 
+                       Foreground="#DC143C" HorizontalAlignment="Center"/>
+            <TextBlock Text="Отвага и благородство" FontSize="12" 
+                       Foreground="#F5F5DC" HorizontalAlignment="Center"/>
+          </StackPanel>
+          
+          <StackPanel Grid.Column="1" Margin="20" HorizontalAlignment="Center">
+            <Image Source="avares://GirriPideras/Assets/Emblems/Slytherin.png" 
+                   Width="120" Height="120" Margin="0,0,0,10"/>
+            <TextBlock Text="🐍 Слизерин" FontSize="16" FontWeight="Bold" 
+                       Foreground="#228B22" HorizontalAlignment="Center"/>
+            <TextBlock Text="Честолюбие и хитрость" FontSize="12" 
+                       Foreground="#F5F5DC" HorizontalAlignment="Center"/>
+          </StackPanel>
+          
+          <StackPanel Grid.Column="2" Margin="20" HorizontalAlignment="Center">
+            <Image Source="avares://GirriPideras/Assets/Emblems/Ravenclaw.png" 
+                   Width="120" Height="120" Margin="0,0,0,10"/>
+            <TextBlock Text="🦅 Когтевран" FontSize="16" FontWeight="Bold" 
+                       Foreground="#4169E1" HorizontalAlignment="Center"/>
+            <TextBlock Text="Мудрость и интеллект" FontSize="12" 
+                       Foreground="#F5F5DC" HorizontalAlignment="Center"/>
+          </StackPanel>
+          
+          <StackPanel Grid.Column="3" Margin="20" HorizontalAlignment="Center">
+            <Image Source="avares://GirriPideras/Assets/Emblems/Hufflepuff.png" 
+                   Width="150" Height="120" Margin="0,0,0,10"/>
+            <TextBlock Text="🦡 Пуффендуй" FontSize="16" FontWeight="Bold" 
+                       Foreground="#FFD700" HorizontalAlignment="Center"/>
+            <TextBlock Text="Трудолюбие и верность" FontSize="12" 
+                       Foreground="#F5F5DC" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+        
+        <TextBlock Text="Система рейтинга волшебников Гарри Поттера | Отслеживание активности Пожирателей Смерти | Управление миссиями Ржавья" 
+                   FontSize="12" 
+                   Foreground="#C0C0C0" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,30,0,20"
+                   TextWrapping="Wrap"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>
+

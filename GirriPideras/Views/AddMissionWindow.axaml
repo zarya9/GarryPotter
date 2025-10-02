@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GirriPideras.ViewModels"
+        x:Class="GirriPideras.Views.AddMissionWindow"
+        Title="Добавить миссию"
+        Width="500" Height="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#2C1810">
+  
+  <Grid Margin="20" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,20,Auto,20,Auto,20,Auto,20,Auto,20,Auto,20,Auto,20,Auto">
+    <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="🗺️ Добавить миссию" 
+               FontSize="24" FontWeight="Bold" Foreground="#FFD700" Margin="0,0,0,10" 
+               HorizontalAlignment="Center" Classes="h1"/>
+    <TextBlock Grid.Row="2" Text="Название миссии:" FontSize="14" Foreground="#F5F5DC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBox Grid.Row="2" Grid.Column="1" Name="TitleBox" FontSize="14" Padding="8" Margin="0,0,0,10"/>
+    
+    <TextBlock Grid.Row="4" Text="Начальная локация:" FontSize="14" Foreground="#F5F5DC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBox Grid.Row="4" Grid.Column="1" Name="StartLocBox" FontSize="14" Padding="8" Margin="0,0,0,10"/>
+    
+    <TextBlock Grid.Row="6" Text="Конечная локация:" FontSize="14" Foreground="#F5F5DC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBox Grid.Row="6" Grid.Column="1" Name="EndLocBox" FontSize="14" Padding="8" Margin="0,0,0,10"/>
+    
+    <TextBlock Grid.Row="8" Text="Дата:" FontSize="14" Foreground="#F5F5DC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <DatePicker Grid.Row="8" Grid.Column="1" Name="DatePicker" FontSize="14" Padding="8" Margin="0,0,0,10"/>
+    
+    <CheckBox Grid.Row="10" Grid.Column="1" Name="SuccessCheckBox" Content="Успешная" FontSize="14" Foreground="#F5F5DC" Margin="0,0,0,10"/>
+    
+    <TextBlock Grid.Row="12" Text="Координаты:" FontSize="12" Foreground="#C0C0C0" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBlock Grid.Row="12" Grid.Column="1" Name="CoordinatesText" FontSize="12" Foreground="#C0C0C0" VerticalAlignment="Center" Margin="0,0,0,10"/>
+    
+    <StackPanel Grid.Row="14" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Отмена" Click="OnCancelClick" FontSize="14" Padding="15,8" CornerRadius="5" Background="#666666" Foreground="White"/>
+      <Button Content="Сохранить" Click="OnSaveClick" FontSize="14" Padding="15,8" CornerRadius="5" Background="#4CAF50" Foreground="White"/>
+    </StackPanel>
+  </Grid>
+</Window>

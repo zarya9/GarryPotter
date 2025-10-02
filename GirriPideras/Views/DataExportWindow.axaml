@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GirriPideras.ViewModels"
+        x:Class="GirriPideras.Views.DataExportWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Экспорт данных" Width="400" Height="300"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    
+    <TextBlock Grid.Row="0" Text="💾 Экспорт данных" FontSize="20" FontWeight="Bold" 
+               Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+    
+    <TextBlock Grid.Row="1" Text="Формат экспорта:" FontSize="14" Foreground="#F5F5DC" Margin="0,0,0,5"/>
+    <ComboBox Grid.Row="2" Name="ExportFormatComboBox" Margin="0,0,0,15">
+      <ComboBoxItem Content="CSV"/>
+      <ComboBoxItem Content="Excel"/>
+      <ComboBoxItem Content="JSON"/>
+      <ComboBoxItem Content="PDF"/>
+    </ComboBox>
+    
+    <TextBlock Grid.Row="3" Text="Данные для экспорта:" FontSize="14" Foreground="#F5F5DC" Margin="0,0,0,5"/>
+    <ListBox Grid.Row="4" Name="DataTypesListBox" SelectionMode="Multiple" Margin="0,0,0,15">
+      <ListBoxItem Content="Волшебники"/>
+      <ListBoxItem Content="Достижения"/>
+      <ListBoxItem Content="Заклинания"/>
+      <ListBoxItem Content="Миссии"/>
+      <ListBoxItem Content="Факультеты"/>
+      <ListBoxItem Content="Рейтинги"/>
+    </ListBox>
+    
+    <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Отмена" Click="OnCancelClick" Background="#666666" Foreground="White" Padding="15,8"/>
+      <Button Content="Экспортировать" Click="OnExportClick" Background="#4CAF50" Foreground="White" Padding="15,8"/>
+    </StackPanel>
+  </Grid>
+</Window>
+

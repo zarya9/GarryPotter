@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GirriPideras.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
+        x:Class="GirriPideras.Views.EditAchievementWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Редактировать достижение"
+        Background="#2C1810"
+        WindowStartupLocation="CenterScreen">
+  
+
+  <Grid Margin="30" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,30,Auto,30,Auto,30,Auto,30,Auto">
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="🏆 Редактирование достижения" 
+               FontSize="24" FontWeight="Bold" Foreground="#FFD700" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+    
+    <TextBlock Grid.Row="2" Text="Название достижения:" FontSize="14" Foreground="#F5F5DC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBox Grid.Row="2" Grid.Column="1" Name="NameBox" FontSize="14" Background="#3C2F2F" Foreground="#F5F5DC" BorderBrush="#C0C0C0" BorderThickness="1" Padding="8" Margin="0,0,0,20"/>
+    
+    <TextBlock Grid.Row="4" Text="Очки:" FontSize="14" Foreground="#F5F5DC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBox Grid.Row="4" Grid.Column="1" Name="PointsBox" FontSize="14" Background="#3C2F2F" Foreground="#F5F5DC" BorderBrush="#C0C0C0" BorderThickness="1" Padding="8" Margin="0,0,0,20"/>
+    
+    <TextBlock Grid.Row="6" Text="Категория:" FontSize="14" Foreground="#F5F5DC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <ComboBox Grid.Row="6" Grid.Column="1" ItemsSource="{Binding AchievCats}" Name="CategoryBox" 
+              FontSize="14" Background="#3C2F2F" Foreground="#F5F5DC" BorderBrush="#C0C0C0" BorderThickness="1" Padding="8" Margin="0,0,0,20">
+      <ComboBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBlock Text="🏅" VerticalAlignment="Center"/>
+          </StackPanel>
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+    
+    <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="❌ Отмена" Click="Cancel_Click" FontSize="14" Padding="20,10" Margin="10,0" BorderThickness="1" BorderBrush="#C0C0C0" 
+              Background="#6B6B6B" Foreground="White"/>
+      <Button Content="💾 Сохранить" Click="Save_Click" FontSize="14" Padding="20,10" Margin="10,0" BorderThickness="1" BorderBrush="#C0C0C0" 
+              Background="#4CAF50" Foreground="White"/>
+    </StackPanel>
+  </Grid>
+</Window>

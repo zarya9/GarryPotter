@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GirriPideras.ViewModels"
+             xmlns:local="using:GirriPideras.Views"
+             xmlns:converters="using:GirriPideras.Views.Converters"
+             xmlns:data="using:GirriPideras.Data"
+             xmlns:dataModels="using:GirriPideras.Views.DataModels"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="GirriPideras.Views.MissionsControl">
+  <UserControl.Resources>
+    <converters:SuccessIconConverter x:Key="SuccessIconConverter"/>
+  </UserControl.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
+    <Grid RowDefinitions="Auto,*,Auto">
+      
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+        <TextBlock Text="🚗 Миссии и операции" FontSize="18" FontWeight="Bold" Foreground="#FFD700" VerticalAlignment="Center"/>
+        <Button Name="AddDuelButton" Content="⚔️ Добавить дуэль" Margin="20,0,10,0" Background="#FF5722" Foreground="White" 
+                Click="OnAddDuelClick" IsVisible="{Binding IsAdmin}" FontSize="14" Padding="10,5"/>
+        <Button Name="AddTournamentButton" Content="🏆 Добавить турнир" Margin="10,0" Background="#9C27B0" Foreground="White" 
+                Click="OnAddTournamentClick" IsVisible="{Binding IsAdmin}" FontSize="14" Padding="10,5"/>
+      </StackPanel>
+
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Border Grid.Column="0" Background="#2A2626" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+          <StackPanel>
+            <TextBlock Text="🚗 Миссии на Ржавье" FontSize="16" FontWeight="Bold" 
+                       Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="400">
+              <ListBox Name="MissionsList" Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="data:RustyMission">
+                    <Border Background="#332F2F" CornerRadius="5" Margin="0,2" Padding="10">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                          <TextBlock Text="{Binding Title}" FontWeight="Bold" Foreground="#F5F5DC"/>
+                          <TextBlock Text="{Binding StartLoc}" FontSize="12" Foreground="#C0C0C0"/>
+                          <TextBlock Text="{Binding Date, StringFormat='dd.MM.yyyy'}" FontSize="12" Foreground="#C0C0C0"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                          <TextBlock Text="{Binding Success, Converter={StaticResource SuccessIconConverter}}" 
+                                     FontSize="20" VerticalAlignment="Center"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+        
+        <Border Grid.Column="1" Background="#2A2626" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+          <StackPanel>
+            <TextBlock Text="⚔️ Дуэли и турниры" FontSize="16" FontWeight="Bold" 
+                       Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+            
+            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" MaxHeight="400">
+              <ListBox Name="DuelsList" Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="dataModels:DuelTournamentItem">
+                    <Border Background="#332F2F" CornerRadius="5" Margin="0,2" Padding="10">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                          <TextBlock Text="{Binding Title}" FontWeight="Bold" Foreground="#F5F5DC"/>
+                          <TextBlock Text="{Binding Participants}" FontSize="12" Foreground="#C0C0C0"/>
+                          <TextBlock Text="{Binding Date, StringFormat='dd.MM.yyyy'}" FontSize="12" Foreground="#C0C0C0"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                          <TextBlock Text="{Binding Type}" FontSize="16" VerticalAlignment="Center"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+      </Grid>
+      
+      <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Foreground="#C0C0C0" Margin="0,20,0,0"/>
+    </Grid>
+  </ScrollViewer>
+</UserControl>
